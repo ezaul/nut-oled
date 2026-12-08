@@ -1,0 +1,52 @@
+# Output of: upsc nhs@localhost   (NHS LASER SENOIDAL 2600VA GII, NUT nhs_ser driver 2.8.5)
+# experimental.* variables omitted; serial number anonymized.
+battery.capacity: 105
+battery.capacity.nominal: 105
+battery.charge: 100
+battery.charger.status: resting
+battery.current: 0.00
+battery.current.total: 0.00
+battery.packs: 2
+battery.runtime: 16178
+battery.runtime.low: 30
+battery.temperature: 36
+battery.voltage: 27.20
+battery.voltage.high: 26.40
+battery.voltage.low: 21.60
+battery.voltage.nominal: 24.00
+device.mfr: NHS Sistemas Eletronicos LTDA
+device.model: LASER SENOIDAL 2600VA GII
+device.serial: NHS0000000000001
+device.type: ups
+driver.name: nhs_ser
+driver.parameter.port: /dev/ttyACM0
+driver.version: 2.8.5.2020-2020+gb3808a060
+input.transfer.high: 156
+input.transfer.low: 90
+input.voltage: 126.00
+input.voltage.high.critical: 152.88
+input.voltage.high.warning: 149.76
+input.voltage.low.critical: 91.80
+input.voltage.low.warning: 93.60
+input.voltage.maximum: 126.00
+input.voltage.minimum: 0.00
+input.voltage.nominal: 120
+output.power: 520.00
+output.power.percent: 20
+output.realpower: 312
+output.voltage: 125.00
+output.voltage.nominal: 120
+ups.beeper.status: 1
+ups.efficiency: 95.0
+ups.firmware: 11
+ups.firmware.aux: 13
+ups.load: 20
+ups.mfr: NHS Sistemas Eletronicos LTDA
+ups.model: LASER SENOIDAL 2600VA GII
+ups.power: 520.00
+ups.power.nominal: 2600
+ups.realpower: 312
+ups.realpower.nominal: 1560
+ups.serial: NHS0000000000001
+ups.status: OL
+ups.temperature: 36.00

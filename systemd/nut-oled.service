@@ -1,0 +1,45 @@
+[Unit]
+Description=NUT UPS OLED display (UniFi style)
+Documentation=https://github.com/ezaul/nut-oled
+# Starts after upsd when it is on this machine; the display also copes with
+# upsd being down, restarting or on another host.
+After=network.target nut-server.service
+Wants=nut-server.service
+# Never give up restarting (e.g. while the OLED / I2C is not ready yet)
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=nutoled
+Group=nutoled
+# Access to /dev/i2c-1 without running as root
+SupplementaryGroups=i2c
+# Options live in /etc/default/nut-oled (NUT_OLED_ARGS)
+EnvironmentFile=-/etc/default/nut-oled
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+WorkingDirectory=/opt/nut_oled
+ExecStart=/opt/nut_oled/venv/bin/python /opt/nut_oled/nut_oled_unifi.py $NUT_OLED_ARGS
+Restart=always
+RestartSec=3
+# A missing OLED is handled inside the program (quiet retry). Do not loop on real
+# configuration errors: 78 = luma.oled not installed, 2 = invalid option.
+RestartPreventExitStatus=2 78
+# SIGTERM: stops the monitor thread and blanks the OLED
+KillSignal=SIGTERM
+TimeoutStopSec=8
+
+# Hardening (the program only needs /dev/i2c-1, /proc, /sys and TCP to upsd)
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictRealtime=yes
+LockPersonality=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  tests:
+    name: Python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Fonts used by the screens
+        run: sudo apt-get update && sudo apt-get install -y fonts-dejavu-core
+      - name: Install Pillow
+        run: python -m pip install --upgrade pip pillow
+      - name: Byte-compile
+        run: python -m compileall -q src tests tools
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+
+  shell:
+    name: Shell scripts and installer
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: ShellCheck
+        run: shellcheck --severity=warning install.sh uninstall.sh tests/*.sh
+      - name: Installer into a temporary DESTDIR
+        run: bash tests/test_install_staged.sh

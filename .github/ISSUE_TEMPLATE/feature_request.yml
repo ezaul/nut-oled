@@ -1,0 +1,20 @@
+name: Feature request or UPS compatibility
+description: A new screen, option, or support for another UPS / driver
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to see?
+      description: For a new UPS or driver, say which values show `--` and where they should come from.
+    validations:
+      required: true
+  - type: textarea
+    id: dump
+    attributes:
+      label: Output of `nut-oled-dump` (for compatibility requests; remove the serial number)
+      render: text
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else?

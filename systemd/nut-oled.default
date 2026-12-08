@@ -1,0 +1,13 @@
+# /etc/default/nut-oled - options for the nut-oled.service
+#
+# NUT_OLED_ARGS is passed to nut_oled_unifi.py. Examples:
+#   --ups nhs@localhost            UPS name (as in /etc/nut/ups.conf) and upsd host[:port]
+#   --interval 5                   seconds per page
+#   --address 0x3D                 I2C address, if i2cdetect shows 3d instead of 3c
+#   --rotate 2                     rotate the picture 180 degrees
+#   --contrast 170                 0-255, lower it to extend the OLED life
+#   --retry 5                      seconds between attempts while the OLED is missing
+#   --no-system                    hide the Raspberry Pi page
+#
+# Apply changes with:  sudo systemctl restart nut-oled
+NUT_OLED_ARGS="@UPS_ARGS@"

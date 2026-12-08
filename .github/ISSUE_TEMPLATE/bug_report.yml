@@ -1,0 +1,51 @@
+name: Bug report
+description: Something does not work as described
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please read the [troubleshooting guide](https://github.com/ezaul/nut-oled/blob/main/docs/troubleshooting.md) first.
+        **Remove serial numbers** from any output you paste.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Output of `/opt/nut_oled/venv/bin/python /opt/nut_oled/nut_oled_unifi.py --version`
+    validations:
+      required: true
+  - type: input
+    id: ups
+    attributes:
+      label: UPS model and NUT driver
+      placeholder: "NHS LASER SENOIDAL 2600VA GII, nhs_ser (NUT 2.8.5)"
+    validations:
+      required: true
+  - type: input
+    id: pi
+    attributes:
+      label: Raspberry Pi model and OS
+      description: "`cat /proc/device-tree/model; echo; cat /etc/os-release | head -2`"
+    validations:
+      required: true
+  - type: textarea
+    id: dump
+    attributes:
+      label: Output of `nut-oled-dump`
+      render: text
+  - type: textarea
+    id: log
+    attributes:
+      label: Output of `journalctl -u nut-oled -n 50 --no-pager`
+      render: text
+  - type: textarea
+    id: i2c
+    attributes:
+      label: Output of `i2cdetect -y 1` (for display problems)
+      render: text
